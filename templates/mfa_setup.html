@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Thiết lập Authenticator{% endblock %}
+{% block page_heading %}Thiết lập Authenticator{% endblock %}
+{% block content %}
+<div class="page-intro">
+  <div>
+    <div class="eyebrow">MULTI-FACTOR AUTHENTICATION</div>
+    <h1>Liên kết Microsoft Authenticator</h1>
+    <p class="muted">Quét mã QR bằng ứng dụng Authenticator, sau đó xác nhận bằng OTP 6 chữ số.</p>
+  </div>
+</div>
+<div class="panel mfa-setup-panel">
+  <div class="mfa-enroll-grid">
+    <div class="mfa-qr-wrap">
+      <img class="mfa-qr" src="{{ url_for('mfa_setup_qr') }}" alt="Mã QR đăng ký Authenticator">
+    </div>
+    <div class="mfa-enroll-details">
+      <div class="eyebrow">STEP 1 · SCAN QR CODE</div>
+      <h3>Thêm tài khoản vào Microsoft Authenticator</h3>
+      <ol class="instruction-list">
+        <li>Mở Microsoft Authenticator trên điện thoại.</li>
+        <li>Nhấn dấu <strong>+</strong>, chọn <strong>Other account</strong> hoặc tài khoản bên thứ ba.</li>
+        <li>Chọn quét mã QR và quét mã ở bên trái màn hình.</li>
+      </ol>
+      <details class="manual-secret">
+        <summary>Không quét được mã QR? Nhập khóa thiết lập thủ công</summary>
+        <div class="secret-box"><code>{{ secret }}</code></div>
+        <p class="muted small">Trong Authenticator, chọn nhập khóa thiết lập thủ công và chọn loại khóa dựa trên thời gian (Time-based).</p>
+      </details>
+    </div>
+  </div>
+  <div class="divider-line"></div>
+  <div class="eyebrow">STEP 2 · VERIFY AUTHENTICATOR</div>
+  <h3>Xác nhận liên kết</h3>
+  <p class="muted">Nhập mã 6 chữ số đang hiển thị trong Microsoft Authenticator để hoàn tất thiết lập.</p>
+  <form method="post" action="{{ url_for('confirm_mfa_setup') }}" class="inline-form">
+    {{ csrf_field() }}
+    <label>OTP 6 chữ số<input name="otp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="000000" autocomplete="one-time-code" required autofocus></label>
+    <button class="button button-primary" type="submit">Xác nhận</button>
+  </form>
+  <form method="post" action="{{ url_for('cancel_mfa_setup') }}" class="cancel-form">
+    {{ csrf_field() }}
+    <button class="button button-ghost" type="submit">Hủy thiết lập</button>
+  </form>
+</div>
+{% endblock %}

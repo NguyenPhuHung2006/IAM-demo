@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Hồ sơ & bảo mật{% endblock %}
+{% block page_heading %}Hồ sơ & bảo mật{% endblock %}
+{% block content %}
+<div class="page-intro">
+  <div>
+    <div class="eyebrow">IDENTITY & SECURITY</div>
+    <h1>Hồ sơ bảo mật</h1>
+    <p class="muted">Quản lý thông tin tài khoản và phương thức xác thực.</p>
+  </div>
+</div>
+<div class="profile-grid">
+  <section class="panel">
+    <div class="panel-heading">
+      <div><div class="eyebrow">IDENTITY</div><h3>Thông tin tài khoản</h3></div>
+      <div class="avatar avatar-large">{{ current_user['display_name'][:1] }}</div>
+    </div>
+    <div class="info-list">
+      <div><span>Tên hiển thị</span><strong>{{ current_user['display_name'] }}</strong></div>
+      <div><span>Username</span><strong>{{ current_user['username'] }}</strong></div>
+      <div><span>Vai trò</span><strong>{{ current_user['role'] }}</strong></div>
+      <div><span>Trạng thái</span><span class="status-pill status-allow">Active</span></div>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="eyebrow">MULTI-FACTOR AUTHENTICATION</div>
+    <h3>Microsoft Authenticator</h3>
+    {% if current_user['mfa_enabled'] %}
+      <div class="mfa-status"><span class="mfa-check">✓</span><div><strong>Authenticator đã được liên kết</strong><p class="muted">Đăng nhập yêu cầu mật khẩu và mã OTP hiện tại từ ứng dụng Authenticator.</p></div></div>
+      <form method="post" action="{{ url_for('disable_demo_mfa') }}" onsubmit="return confirm('Bạn có muốn tắt xác minh bằng Authenticator không?')">
+        {{ csrf_field() }}
+        <button class="button button-secondary" type="submit">Tắt xác minh</button>
+      </form>
+    {% else %}
+      <p class="muted">Liên kết tài khoản với Microsoft Authenticator để xác minh bằng mã OTP thay đổi theo thời gian.</p>
+      <form method="post" action="{{ url_for('begin_mfa_setup') }}">
+        {{ csrf_field() }}
+        <button class="button button-primary" type="submit">Thiết lập Authenticator</button>
+      </form>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

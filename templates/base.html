@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}University IAM{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% if current_user %}
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">U</span><span>University IAM<small>Document Portal</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">▦ <span>Tổng quan</span></a>
+      <a class="nav-link {% if request.endpoint in ['documents', 'document_detail', 'upload_document'] %}active{% endif %}" href="{{ url_for('documents') }}">▤ <span>Tài liệu học phần</span></a>
+      <a class="nav-link {% if request.endpoint == 'profile' %}active{% endif %}" href="{{ url_for('profile') }}">◉ <span>Hồ sơ bảo mật</span></a>
+      {% if has_perm('users.manage') or has_perm('roles.manage') or has_perm('audit.read') or has_perm('sessions.manage') %}
+      <div class="side-label">IAM ADMINISTRATION</div>
+      {% if has_perm('users.manage') %}<a class="nav-link {% if request.endpoint == 'admin_users' %}active{% endif %}" href="{{ url_for('admin_users') }}">♙ <span>Người dùng</span></a>{% endif %}
+      {% if has_perm('roles.manage') %}<a class="nav-link {% if request.endpoint == 'admin_roles' %}active{% endif %}" href="{{ url_for('admin_roles') }}">⚿ <span>Vai trò & quyền</span></a>{% endif %}
+      {% if has_perm('sessions.manage') %}<a class="nav-link {% if request.endpoint == 'admin_sessions' %}active{% endif %}" href="{{ url_for('admin_sessions') }}">◷ <span>Phiên đăng nhập</span></a>{% endif %}
+      {% if has_perm('audit.read') %}<a class="nav-link {% if request.endpoint == 'admin_audit' %}active{% endif %}" href="{{ url_for('admin_audit') }}">▧ <span>Audit log</span></a>{% endif %}
+      {% endif %}
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <div><div class="eyebrow">IDENTITY & ACCESS MANAGEMENT</div><div class="top-title">{% block page_heading %}Workspace{% endblock %}</div></div>
+        <div class="top-user"><div class="avatar">{{ current_user['display_name'][:1] }}</div><div><strong>{{ current_user['display_name'] }}</strong><small>{{ current_user['role'] }}</small></div><form method="post" action="{{ url_for('logout') }}">{{ csrf_field() }}<button class="button button-ghost button-small" type="submit">Đăng xuất</button></form></div>
+      </header>
+      <section class="content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}<div class="flash-stack">{% for category, message in messages %}<div class="flash flash-{{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+        <footer class="footer">University IAM · Document Portal</footer>
+      </section>
+    </main>
+  </div>
+  {% else %}
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}<div class="login-flash">{% for category, message in messages %}<div class="flash flash-{{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+    {% endwith %}
+    {% block public_content %}{% endblock %}
+  {% endif %}
+</body>
+</html>

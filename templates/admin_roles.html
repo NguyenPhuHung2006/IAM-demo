@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Vai trò & quyền{% endblock %}
+{% block page_heading %}Chính sách phân quyền{% endblock %}
+{% block content %}
+<div class="page-intro"><div><div class="eyebrow">ROLE-BASED ACCESS CONTROL</div><h1>Vai trò & quyền</h1><p class="muted">RBAC ánh xạ vai trò tới các quyền thao tác. Điều kiện học phần được kiểm tra theo thuộc tính tài nguyên.</p></div></div>
+<div class="role-grid">{% for role, description in roles.items() %}<section class="panel role-panel"><div class="panel-heading"><div><span class="role-chip role-{{ role|lower }}">{{ role }}</span><h3>{{ role }}</h3><p class="muted small">{{ description }}</p></div></div><form method="post" class="permissions-form">{{ csrf_field() }}<input type="hidden" name="role" value="{{ role }}">{% for code, label in permissions.items() %}<label class="permission-option"><input type="checkbox" name="permissions" value="{{ code }}" {% if code in matrix[role] %}checked{% endif %}><span><strong>{{ label }}</strong><small>{{ code }}</small></span></label>{% endfor %}<button class="button button-primary button-wide" type="submit">Lưu quyền {{ role }}</button></form></section>{% endfor %}</div>
+{% endblock %}

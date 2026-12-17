@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Tải tài liệu{% endblock %}
+{% block page_heading %}Tải tài liệu lên{% endblock %}
+{% block content %}
+<div class="page-intro"><div><div class="eyebrow">RESOURCE MANAGEMENT</div><h1>Tạo tài liệu học phần</h1><p class="muted">Chọn học phần và nhập nội dung tài liệu.</p></div></div>
+<div class="panel form-panel"><form method="post" class="form-stack">{{ csrf_field() }}<label>Tiêu đề<input name="title" required maxlength="120" placeholder="Ví dụ: Bài giảng tuần 1"></label><label>Học phần<select name="course_id" required><option value="">-- Chọn học phần --</option>{% for course in courses %}{% if current_user['role'] == 'ADMIN' or course['id'] in assigned_ids %}<option value="{{ course['id'] }}">{{ course['code'] }} — {{ course['title'] }}</option>{% endif %}{% endfor %}</select></label><label>Nội dung<textarea name="body" rows="7" required placeholder="Nội dung tài liệu..."></textarea></label><div class="form-actions"><a class="button button-ghost" href="{{ url_for('documents') }}">Hủy</a><button class="button button-primary" type="submit">Lưu tài liệu</button></div></form></div>
+{% endblock %}

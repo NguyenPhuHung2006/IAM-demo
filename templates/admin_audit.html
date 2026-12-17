@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Audit log{% endblock %}
+{% block page_heading %}Nhật ký kiểm toán{% endblock %}
+{% block content %}
+<div class="page-intro"><div><div class="eyebrow">ACCOUNTABILITY & TRACEABILITY</div><h1>Audit log</h1><p class="muted">Ghi nhận chủ thể, hành động, tài nguyên, quyết định và thời điểm.</p></div><span class="status-pill">Tối đa 250 sự kiện gần nhất</span></div>
+<section class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>Thời gian</th><th>Chủ thể</th><th>Hành động</th><th>Tài nguyên</th><th>Kết quả</th><th>Chi tiết</th><th>IP</th></tr></thead><tbody>{% for log in logs %}<tr><td class="nowrap">{{ log['created_at'] }}</td><td><strong>{{ log['actor_username'] }}</strong></td><td>{{ log['action'] }}</td><td>{{ log['resource'] }}</td><td><span class="status-pill {{ 'status-allow' if log['result'] == 'ALLOW' else 'status-deny' }}">{{ log['result'] }}</span></td><td class="detail-cell">{{ log['detail'] }}</td><td>{{ log['ip_address'] }}</td></tr>{% else %}<tr><td colspan="7" class="empty-cell">Chưa có sự kiện.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

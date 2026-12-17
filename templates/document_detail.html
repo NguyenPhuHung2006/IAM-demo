@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}{{ document['title'] }}{% endblock %}
+{% block page_heading %}Chi tiết tài liệu{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('documents') }}">← Quay lại tài liệu</a>
+<article class="panel article-panel">
+  <div class="eyebrow">{{ document['course_code'] }} · {{ document['course_title'] }}</div>
+  <h1>{{ document['title'] }}</h1>
+  <p class="muted">Tạo bởi {{ document['creator'] or 'System' }} · {{ document['created_at'] }}</p>
+  <div class="article-body">{{ document['body'] }}</div>
+  {% if has_perm('document.delete') %}<form method="post" action="{{ url_for('delete_document', document_id=document['id']) }}" onsubmit="return confirm('Xóa tài liệu này?');">{{ csrf_field() }}<button class="button button-danger" type="submit">Xóa tài liệu</button></form>{% endif %}
+</article>
+{% endblock %}

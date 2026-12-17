@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Lỗi {{ code }}{% endblock %}
+{% block page_heading %}Yêu cầu không thể thực hiện{% endblock %}
+{% block content %}
+<div class="error-card panel"><div class="error-code">{{ code }}</div><h1>{{ 'Truy cập bị từ chối' if code == 403 else 'Không thể tìm thấy trang' if code == 404 else 'Yêu cầu không hợp lệ' }}</h1><p class="muted">{{ message }}</p><a class="button button-primary" href="{{ url_for('dashboard') if current_user else url_for('login') }}">Quay lại</a></div>
+{% endblock %}

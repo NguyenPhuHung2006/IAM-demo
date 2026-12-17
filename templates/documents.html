@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Tài liệu học phần{% endblock %}
+{% block page_heading %}Tài liệu học phần{% endblock %}
+{% block content %}
+<div class="page-intro"><div><div class="eyebrow">PROTECTED RESOURCES</div><h1>Tài liệu học phần</h1><p class="muted">Tài liệu được phân quyền theo vai trò và học phần.</p></div>{% if has_perm('document.upload') %}<a class="button button-primary" href="{{ url_for('upload_document') }}">＋ Tải tài liệu</a>{% endif %}</div>
+<div class="panel"><div class="panel-heading"><div><h3>Danh sách tài liệu</h3><p class="muted small">{{ documents|length }} tài liệu có thể truy cập</p></div><span class="status-pill status-allow">{{ documents|length }} tài liệu</span></div>
+{% if documents %}<div class="document-grid">{% for doc in documents %}<a class="document-card" href="{{ url_for('document_detail', document_id=doc['id']) }}"><div class="doc-icon">▤</div><div class="doc-meta">{{ doc['course_code'] }} · {{ doc['course_title'] }}</div><h3>{{ doc['title'] }}</h3><p>{{ doc['body'][:105] }}{% if doc['body']|length > 105 %}…{% endif %}</p><div class="doc-bottom"><span>{{ doc['creator'] or 'System' }}</span><strong>Mở tài liệu →</strong></div></a>{% endfor %}</div>{% else %}<div class="empty-state"><div class="empty-icon">▤</div><h3>Không có tài liệu khả dụng</h3></div>{% endif %}
+</div>
+{% endblock %}

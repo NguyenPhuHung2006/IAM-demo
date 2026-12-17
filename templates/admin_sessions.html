@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Phiên đăng nhập{% endblock %}
+{% block page_heading %}Quản lý phiên đăng nhập{% endblock %}
+{% block content %}
+<div class="page-intro"><div><div class="eyebrow">SESSION MANAGEMENT</div><h1>Phiên đang hoạt động</h1><p class="muted">Danh sách các phiên đăng nhập và trạng thái hiện tại.</p></div><span class="status-pill status-allow">{{ sessions|length }} active</span></div>
+<section class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>Người dùng</th><th>Role</th><th>Thời điểm tạo</th><th>Hoạt động gần nhất</th><th>Phiên</th><th></th></tr></thead><tbody>{% for item in sessions %}<tr><td><strong>{{ item['display_name'] }}</strong><small class="cell-sub">{{ item['username'] }}</small></td><td>{{ item['role'] }}</td><td>{{ item['created_at'] }}</td><td>{{ item['last_seen'] }}</td><td><code>{{ item['sid'][:12] }}…</code></td><td><form method="post" action="{{ url_for('revoke_session', sid=item['sid']) }}" onsubmit="return confirm('Thu hồi phiên của {{ item['username'] }}?');">{{ csrf_field() }}<button class="button button-danger button-small" type="submit">Thu hồi</button></form></td></tr>{% else %}<tr><td colspan="6" class="empty-cell">Không có phiên hoạt động.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

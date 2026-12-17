@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Xác minh đăng nhập · University IAM{% endblock %}
+{% block public_content %}
+<div class="login-shell compact-login">
+  <div class="login-aside">
+    <div class="brand brand-light"><span class="brand-mark">U</span><span>University IAM<small>Document Portal</small></span></div>
+    <div class="login-hero"><div class="eyebrow">MULTI-FACTOR AUTHENTICATION</div><h1>Xác minh<br><em>đăng nhập.</em></h1><p>Nhập mã OTP hiện tại từ Microsoft Authenticator để tiếp tục.</p></div>
+    <div class="login-aside-foot">UNIVERSITY · DOCUMENT PORTAL</div>
+  </div>
+  <div class="login-panel">
+    <div class="login-card">
+      <div class="eyebrow">AUTHENTICATOR VERIFICATION</div>
+      <h2>Nhập mã xác minh</h2>
+      <p class="muted">Tài khoản <strong>{{ username }}</strong></p>
+      <form method="post" class="form-stack">
+        {{ csrf_field() }}
+        <label>Mã OTP<input name="otp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="000000" autocomplete="one-time-code" required autofocus></label>
+        <button class="button button-primary button-wide" type="submit">Xác minh</button>
+      </form>
+      <a class="text-link" style="display:inline-block;margin-top:20px" href="{{ url_for('login') }}">Quay lại đăng nhập</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
